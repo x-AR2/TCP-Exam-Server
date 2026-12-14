@@ -1,0 +1,6 @@
+# The servers and load generator use only the Python standard library.
+# These are needed only for result processing, graphs and tests.
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+pytest>=7.0
