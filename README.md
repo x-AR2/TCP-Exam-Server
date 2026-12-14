@@ -1,4 +1,4 @@
-# Scalable online-exam server (CN Assignment 3)
+# Scalable online-exam server CNA3
 
 Needs Linux (or a Linux VM), Python 3.10+, iproute2; matplotlib for plots.
 
