@@ -1,0 +1,17 @@
+Burst: lambda = 33.3 conn/s
+  SYN queue ~ lambda*RTT = 4.0
+  accept queue if accept stalls 0.01s ~ 0
+  accept queue if accept stalls 0.10s ~ 3
+  accept queue if accept stalls 1.00s ~ 33
+steady: lambda = 200 req/s, M/M/1 rho = 0.100
+  W = 0.556 ms, Little L = lambda*W = 0.11
+spike: lambda = 400 req/s, M/M/1 rho = 0.200
+  W = 0.625 ms, Little L = lambda*W = 0.25
+Durability at spike (400 writes/s):
+  per-save capacity = 250/s -> backlog, last submit waits ~3.0 s
+  group commit: mean batch ~ lambda*commit = 1.6, added latency <= 2 commits = 8 ms
+TIME_WAIT = rate*60s; port limit = 471 new conn/s per source IP and destination
+  at 33.3 conn/s -> 2000 sockets
+  at 66.7 conn/s -> 4000 sockets
+SYN loss p=0.02: expected extra setup delay = 21 ms; P(>=1s)=0.020, P(>=3s)=0.0004
+Dead peer: keep-alive worst = 60 s; application idle timeout = 45 s
